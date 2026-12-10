@@ -1,18 +1,18 @@
 # Bike Demand Prediction for Smart Cities
 
-**Level 2 MLOps** production-grade bike demand forecasting system with automated data pipelines, experiment tracking, model registry, and comprehensive monitoring
+**Level 2 MLOps** portfolio bike demand forecasting system with automated data pipelines, experiment tracking, model registry, and comprehensive monitoring
 
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com/)
 
-[![CI - Docker Build & Validate](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/workflows/CI%20-%20Docker%20Build%20%26%20Validate/badge.svg)](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/actions)
-[![CD - Build and Deploy](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/workflows/CD%20-%20Build%20and%20Deploy/badge.svg)](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/actions)
-[![Model Training](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/workflows/Model%20Training/badge.svg)](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/actions)
+[![CI - Docker Build & Validate](https://github.com/shima-maleki/bike-demand-prediction/workflows/CI%20-%20Docker%20Build%20%26%20Validate/badge.svg)](https://github.com/shima-maleki/bike-demand-prediction/actions)
+[![CD - Build and Deploy](https://github.com/shima-maleki/bike-demand-prediction/workflows/CD%20-%20Build%20and%20Deploy/badge.svg)](https://github.com/shima-maleki/bike-demand-prediction/actions)
+[![Model Training](https://github.com/shima-maleki/bike-demand-prediction/workflows/Model%20Training/badge.svg)](https://github.com/shima-maleki/bike-demand-prediction/actions)
 
 ## Overview
 
-Production-ready machine learning system that predicts bike rental demand using real-world public APIs and historical data. Built with **Docker-first architecture** for seamless deployment, the system processes NYC Citi Bike data, enriches it with weather signals, engineers 22+ time-series features, and trains ensemble models (XGBoost + LightGBM) achieving **RMSE 0.51 bikes**.
+Portfolio machine learning system that predicts bike rental demand using real-world public APIs and historical data. Built with **Docker-first architecture** for seamless deployment, the system processes NYC Citi Bike data, enriches it with weather signals, engineers 22+ time-series features, and trains ensemble models (XGBoost + LightGBM) with a documented **RMSE of 0.51 bikes** for LightGBM. These are reported experiment results, not independently reproduced deployment metrics.
 
 ### Key Features
 
@@ -21,7 +21,7 @@ Production-ready machine learning system that predicts bike rental demand using 
 - 🤖 **Automated ML Pipeline**: Feature engineering → Training → Model registry
 - 📈 **Experiment Tracking**: MLflow with model versioning and metrics
 - 🔄 **Airflow Orchestration**: 4 DAGs for data/training automation
-- 🎯 **Production Models**: XGBoost (RMSE 0.56) & **LightGBM (RMSE 0.51, R² 0.511)**
+- 🎯 **Forecasting Models**: XGBoost (RMSE 0.56) & **LightGBM (RMSE 0.51, R² 0.511)**
 - 📊 **Interactive Dashboard**: Streamlit UI for forecasts and monitoring
 - 🔍 **Comprehensive Monitoring**: System health, model performance, data quality
 - 🚀 **CI/CD Ready**: GitHub Actions for automated testing and deployment
@@ -81,7 +81,9 @@ The tutorial covers:
 - CI/CD with GitHub Actions
 - Design decisions & troubleshooting
 
-## Quick Start (15 Minutes)
+## Quick Start
+
+This is a portfolio implementation, not a verified production deployment. The setup instructions and reported model metrics should be reproduced before relying on them operationally.
 
 ### Prerequisites
 
@@ -93,8 +95,8 @@ The tutorial covers:
 ### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/Bike-Demand-Prediction-for-Smart-Cities.git
-cd Bike-Demand-Prediction-for-Smart-Cities
+git clone https://github.com/shima-maleki/bike-demand-prediction.git
+cd bike-demand-prediction
 ```
 
 ### Step 2: Start All Services with Docker Compose
@@ -458,7 +460,7 @@ The project includes 3 automated GitHub Actions workflows for continuous integra
   - Safety (dependency vulnerability check)
   - Bandit (security linter for Python code)
 
-**Status**: [![CI](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/workflows/CI%20-%20Docker%20Build%20%26%20Validate/badge.svg)](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/actions)
+**Status**: [![CI](https://github.com/shima-maleki/bike-demand-prediction/workflows/CI%20-%20Docker%20Build%20%26%20Validate/badge.svg)](https://github.com/shima-maleki/bike-demand-prediction/actions)
 
 #### 2. CD - Build and Deploy
 **Triggers**: Push to `main` branch or version tags (`v*`)
@@ -473,7 +475,7 @@ The project includes 3 automated GitHub Actions workflows for continuous integra
 - Tags with SHA and `latest`
 - Deploys to staging/production environments
 
-**Status**: [![CD](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/workflows/CD%20-%20Build%20and%20Deploy/badge.svg)](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/actions)
+**Status**: [![CD](https://github.com/shima-maleki/bike-demand-prediction/workflows/CD%20-%20Build%20and%20Deploy/badge.svg)](https://github.com/shima-maleki/bike-demand-prediction/actions)
 
 #### 3. Model Training
 **Triggers**:
@@ -493,13 +495,13 @@ The project includes 3 automated GitHub Actions workflows for continuous integra
 - Promotes best model to Production in MLflow
 - Archives previous production model
 
-**Status**: [![Model Training](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/workflows/Model%20Training/badge.svg)](https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/actions)
+**Status**: [![Model Training](https://github.com/shima-maleki/bike-demand-prediction/workflows/Model%20Training/badge.svg)](https://github.com/shima-maleki/bike-demand-prediction/actions)
 
 ### Viewing Workflow Runs
 
 ```bash
 # View all workflow runs
-open https://github.com/shima-maleki/Bike-Demand-Prediction-for-Smart-Cities/actions
+open https://github.com/shima-maleki/bike-demand-prediction/actions
 
 # Trigger model training manually with test data (for CI validation)
 # Go to Actions tab → Model Training → Run workflow → use_test_data: true
@@ -756,7 +758,7 @@ bike-demand-prediction/
 
 ## Key Improvements & Fixes
 
-This system includes production-ready fixes for common MLOps challenges:
+This system includes portfolio fixes for common MLOps challenges:
 
 ### 1. Dashboard-API Connection
 - ✅ Uses environment variables (`API_URL`) instead of hardcoded URLs
@@ -781,7 +783,7 @@ This system includes production-ready fixes for common MLOps challenges:
 
 ## Interview Talking Points
 
-**"I built a production-grade Level 2 MLOps system for bike demand forecasting:"**
+**"I built a portfolio Level 2 MLOps system for bike demand forecasting:"**
 
 1. **End-to-End Docker Pipeline**: "Fully containerized system with 5 services (PostgreSQL, MLflow, Airflow, FastAPI, Streamlit) orchestrated with Docker Compose - zero manual setup, can deploy anywhere in 2 minutes"
 
